@@ -1,0 +1,33 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: #07111F;
+  --color-surface: #0F172A;
+  --color-primary: #2563EB;
+  --color-secondary: #38BDF8;
+  --color-text-main: #F8FAFC;
+  --color-muted: #94A3B8;
+
+  --font-sans: 'Inter', system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-background text-text-main font-sans antialiased;
+    overflow-x: hidden;
+  }
+}
+
+@layer utilities {
+  .glass {
+    @apply bg-surface/40 backdrop-blur-md border border-white/5;
+  }
+  
+  .glass-card {
+    @apply bg-gradient-to-br from-slate-800/40 to-surface/60 backdrop-blur-lg border border-white/10 shadow-xl;
+  }
+  
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary to-secondary;
+  }
+}
